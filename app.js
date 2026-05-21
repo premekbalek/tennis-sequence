@@ -132,7 +132,6 @@ const renderFrames = () => {
   frames.forEach((frame) => {
     const button = document.createElement("button");
     const image = document.createElement("img");
-    const label = document.createElement("span");
 
     button.type = "button";
     button.className = "frame-button";
@@ -140,9 +139,8 @@ const renderFrames = () => {
     button.setAttribute("aria-label", `Snímek ${frame.index + 1}, ${formatSeconds(frame.time)}`);
     image.src = frame.src;
     image.alt = `Snímek ${frame.index + 1}`;
-    label.textContent = `${frame.index + 1} · ${formatSeconds(frame.time)}`;
 
-    button.append(image, label);
+    button.append(image);
     button.addEventListener("click", () => selectFrame(frame));
     sequence.append(button);
   });

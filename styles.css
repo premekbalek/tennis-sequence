@@ -353,19 +353,6 @@ input[type="range"] {
   display: block;
 }
 
-.frame-button span {
-  position: absolute;
-  left: 6px;
-  bottom: 6px;
-  min-width: 38px;
-  padding: 4px 6px;
-  border-radius: 999px;
-  color: #fff;
-  background: rgba(16, 22, 19, 0.72);
-  font-size: 0.72rem;
-  font-weight: 900;
-}
-
 @media (min-width: 720px) {
   .app {
     width: min(100%, 960px);
