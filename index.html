@@ -63,6 +63,12 @@
         <div class="stage">
           <video id="sourceVideo" playsinline muted preload="metadata"></video>
           <img id="activeFrame" alt="Vybraný snímek sekvence" />
+          <button id="prevFrame" type="button" class="nav-frame nav-frame-left" aria-label="Předchozí snímek" hidden>
+            ‹
+          </button>
+          <button id="nextFrame" type="button" class="nav-frame nav-frame-right" aria-label="Další snímek" hidden>
+            ›
+          </button>
           <div class="empty-state" id="emptyState">
             <strong>40 snímků pro úder</strong>
             <span>Zúžte rozsah kolem samotného úderu, aby bylo dobře vidět zapuštění rakety, kontakt i dokončení.</span>

@@ -13,10 +13,13 @@ const statusPill = document.querySelector("#statusPill");
 const fileMeta = document.querySelector("#fileMeta");
 const frameMeta = document.querySelector("#frameMeta");
 const emptyState = document.querySelector("#emptyState");
+const prevFrame = document.querySelector("#prevFrame");
+const nextFrame = document.querySelector("#nextFrame");
 
 let videoUrl = "";
 let clipDuration = 10;
 let frames = [];
+let activeFrameIndex = -1;
 
 const setStatus = (message) => {
   statusPill.textContent = message;
@@ -116,14 +119,32 @@ const captureFrame = async (time, index, total) => {
 };
 
 const selectFrame = (frame) => {
+  activeFrameIndex = frame.index;
   activeFrame.src = frame.src;
   activeFrame.style.display = "block";
   emptyState.hidden = true;
+  prevFrame.hidden = false;
+  nextFrame.hidden = false;
+  prevFrame.disabled = activeFrameIndex === 0;
+  nextFrame.disabled = activeFrameIndex === frames.length - 1;
   frameMeta.textContent = `Snímek ${frame.index + 1}/${frame.total} · ${formatSeconds(frame.time)}`;
 
   document.querySelectorAll(".frame-button").forEach((button) => {
-    button.classList.toggle("is-active", Number(button.dataset.index) === frame.index);
+    const isActive = Number(button.dataset.index) === frame.index;
+    button.classList.toggle("is-active", isActive);
+
+    if (isActive) {
+      button.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
   });
+};
+
+const stepFrame = (direction) => {
+  const nextIndex = activeFrameIndex + direction;
+
+  if (nextIndex < 0 || nextIndex >= frames.length) return;
+
+  selectFrame(frames[nextIndex]);
 };
 
 const renderFrames = () => {
@@ -159,6 +180,9 @@ const extractFrames = async () => {
   frames = [];
   activeFrame.style.display = "none";
   emptyState.hidden = false;
+  prevFrame.hidden = true;
+  nextFrame.hidden = true;
+  activeFrameIndex = -1;
   setStatus("Zpracování");
 
   const total = Number(frameCount.value);
@@ -196,6 +220,9 @@ const loadVideo = (file) => {
   sequence.replaceChildren();
   activeFrame.style.display = "none";
   emptyState.hidden = false;
+  prevFrame.hidden = true;
+  nextFrame.hidden = true;
+  activeFrameIndex = -1;
   extractButton.disabled = true;
   startTime.disabled = true;
   endTime.disabled = true;
@@ -251,4 +278,6 @@ endNumber.addEventListener("input", () => {
   setTimeValue(endTime, endNumber.value);
   enforceRange("end");
 });
+prevFrame.addEventListener("click", () => stepFrame(-1));
+nextFrame.addEventListener("click", () => stepFrame(1));
 extractButton.addEventListener("click", extractFrames);

@@ -286,6 +286,43 @@ input[type="range"] {
   display: none;
 }
 
+.nav-frame {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 42px;
+  height: 58px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(16, 22, 19, 0.58);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.nav-frame[hidden] {
+  display: none;
+}
+
+.nav-frame:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.nav-frame-left {
+  left: 8px;
+}
+
+.nav-frame-right {
+  right: 8px;
+}
+
 .empty-state {
   position: absolute;
   inset: 0;
@@ -295,6 +332,10 @@ input[type="range"] {
   padding: 26px;
   text-align: center;
   color: #f6fbf7;
+}
+
+.empty-state[hidden] {
+  display: none;
 }
 
 .empty-state strong {
